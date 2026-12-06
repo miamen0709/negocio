@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EcoBox RD | Regalos con intención</title>
+<style>
+:root{
+  --verde:#1f5a3a; --verde2:#2f7d4f; --claro:#dcefe0; --crema:#fbf6ea; --naranja:#e98a3c; --naranja2:#fbe2c8;
+  --blanco:#fff; --texto:#26332b; --gris:#6b786f; --borde:#e6dfcc; --rojo:#c0392b;
+  --radio:16px; --sombra:0 6px 20px rgba(31,90,58,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;background:var(--crema);color:var(--texto);line-height:1.55}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:min(1120px,92%);margin-inline:auto}
+section{padding:64px 0}
+h1,h2,h3{line-height:1.2;color:var(--verde)}
+h2{font-size:clamp(1.6rem,3.4vw,2.2rem);margin-bottom:8px}
+.sub{color:var(--gris);margin-bottom:28px;max-width:62ch}
+.tag{display:inline-block;background:var(--naranja2);color:#a85a14;font-weight:600;font-size:.8rem;padding:4px 12px;border-radius:99px;margin-bottom:10px}
+
+/* botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:2px solid transparent;border-radius:99px;padding:10px 20px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;transition:.18s;background:var(--verde);color:#fff}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--sombra)}
+.btn.sec{background:transparent;border-color:var(--verde);color:var(--verde)}
+.btn.nar{background:var(--naranja);color:#fff}
+.btn.peq{padding:6px 14px;font-size:.88rem}
+.btn.rojo{background:var(--rojo)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+
+/* header */
+header.top{position:sticky;top:0;z-index:50;background:rgba(251,246,234,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--borde)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;color:var(--verde);font-size:1.2rem}
+.logo svg{width:38px;height:38px}
+.menu{display:flex;gap:20px;align-items:center}
+.menu a{text-decoration:none;font-weight:600;font-size:.95rem;color:var(--texto)}
+.menu a:hover{color:var(--naranja)}
+.cartbtn{position:relative}
+.badge{background:var(--naranja);color:#fff;border-radius:99px;font-size:.72rem;padding:1px 7px;margin-left:2px}
+.burger{display:none;background:none;border:0;font-size:1.7rem;cursor:pointer;color:var(--verde)}
+@media(max-width:860px){
+  .burger{display:block}
+  .menu{display:none;position:absolute;top:68px;left:0;right:0;background:var(--crema);flex-direction:column;padding:18px;border-bottom:1px solid var(--borde);align-items:flex-start}
+  .menu.open{display:flex}
+}
+
+/* hero */
+.hero{background:linear-gradient(135deg,var(--claro),var(--crema) 70%);padding:56px 0 70px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);margin-bottom:14px}
+.hero p{font-size:1.08rem;margin-bottom:10px;max-width:56ch}
+.eslogan{font-style:italic;color:var(--naranja);font-weight:700;margin-bottom:18px}
+.hero .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.heroart{background:var(--blanco);border-radius:28px;padding:22px;box-shadow:var(--sombra);transform:rotate(2deg)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.heroart{max-width:340px;margin:auto}}
+
+/* productos */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px}
+.card{background:var(--blanco);border-radius:var(--radio);box-shadow:var(--sombra);overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--borde)}
+.card .ph{aspect-ratio:4/3;background:var(--claro);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:cover}
+.card .ph svg{width:80%;height:auto}
+.card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:1.15rem}
+.card p{font-size:.93rem;color:#46544b}
+.ideal{font-size:.85rem;color:var(--gris)}
+.precio{font-size:1.4rem;font-weight:800;color:var(--naranja)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.estado{font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:99px}
+.ok{background:var(--claro);color:var(--verde)}
+.poco{background:var(--naranja2);color:#a85a14}
+.agot{background:#f9d6d1;color:var(--rojo)}
+.card .btn{margin-top:auto;width:100%}
+
+/* ventajas */
+.ventajas{background:var(--blanco)}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.v{background:var(--crema);border-radius:var(--radio);padding:22px;border:1px solid var(--borde)}
+.v .ic{font-size:1.9rem;margin-bottom:6px}
+.v h3{font-size:1.05rem;margin-bottom:4px}
+.v p{font-size:.92rem;color:#46544b}
+
+/* about */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media(max-width:800px){.two{grid-template-columns:1fr}}
+.box{background:var(--blanco);border:1px solid var(--borde);border-radius:var(--radio);padding:22px;box-shadow:var(--sombra)}
+.box h3{margin-bottom:8px}
+.box ul{padding-left:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chip{background:var(--claro);color:var(--verde);font-weight:600;font-size:.88rem;padding:5px 14px;border-radius:99px}
+dl.info dt{font-weight:700;color:var(--verde);margin-top:10px;font-size:.9rem}
+dl.info dd{margin:0}
+
+/* formularios */
+label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 4px}
+input,select,textarea{width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--borde);border-radius:10px;background:#fff;color:var(--texto)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--verde2);box-shadow:0 0 0 3px rgba(47,125,79,.15)}
+textarea{min-height:90px;resize:vertical}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.f2{grid-template-columns:1fr}}
+.msg{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--claro);color:var(--verde);font-weight:600;display:none}
+.msg.show{display:block}
+
+/* equipo */
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.member{background:var(--blanco);border-radius:var(--radio);padding:20px;border:1px solid var(--borde);text-align:center;box-shadow:var(--sombra)}
+.avatar{width:62px;height:62px;border-radius:50%;background:var(--verde);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.3rem;margin:0 auto 10px}
+.member h3{font-size:1.05rem}
+.member small{color:var(--naranja);font-weight:700}
+.member p{font-size:.9rem;color:#46544b;margin-top:6px}
+
+footer{background:var(--verde);color:#e9f3ec;padding:28px 0;text-align:center}
+footer button{background:none;border:1.5px solid #e9f3ec;color:#e9f3ec;border-radius:99px;padding:8px 18px;cursor:pointer;font:inherit;font-weight:600;margin-top:12px}
+footer button:hover{background:#e9f3ec;color:var(--verde)}
+
+/* drawer / modal */
+.overlay{position:fixed;inset:0;background:rgba(20,35,26,.5);z-index:80;display:none;align-items:center;justify-content:center;padding:16px}
+.overlay.show{display:flex}
+.drawer{justify-content:flex-end;align-items:stretch;padding:0}
+.drawer .panel{width:min(430px,100%);height:100%;border-radius:0;max-height:none}
+.panel{background:var(--crema);border-radius:var(--radio);padding:22px;width:min(460px,100%);max-height:92vh;overflow:auto}
+.panel h3{margin-bottom:10px}
+.close{float:right;background:none;border:0;font-size:1.6rem;cursor:pointer;color:var(--gris)}
+.item{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--borde)}
+.item small{color:var(--gris)}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--verde);background:#fff;color:var(--verde);font-weight:800;cursor:pointer}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:1.15rem;margin:14px 0 4px}
+
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(30px);background:var(--verde);color:#fff;padding:12px 22px;border-radius:99px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:200;max-width:90%;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* admin */
+#admin{display:none;min-height:100vh;background:#f3f1e8}
+body.isadmin #admin{display:block}
+body.isadmin #public{display:none}
+.adtop{background:var(--verde);color:#fff;padding:14px 0}
+.adtop .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.adtop h2{color:#fff;margin:0;font-size:1.3rem}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:22px 0 18px}
+.tabs button{border:0;background:#fff;padding:9px 18px;border-radius:99px;font:inherit;font-weight:600;cursor:pointer;color:var(--verde);border:1.5px solid var(--borde)}
+.tabs button.on{background:var(--verde);color:#fff;border-color:var(--verde)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.stat{background:#fff;border-radius:12px;padding:14px;border:1px solid var(--borde)}
+.stat b{display:block;font-size:1.6rem;color:var(--verde)}
+.stat span{font-size:.85rem;color:var(--gris)}
+.tablewrap{overflow-x:auto;background:#fff;border-radius:12px;border:1px solid var(--borde)}
+table{width:100%;border-collapse:collapse;min-width:640px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--borde);font-size:.92rem;vertical-align:middle}
+th{background:var(--claro);color:var(--verde)}
+td .thumb{width:54px;height:42px;border-radius:8px;overflow:hidden;background:var(--claro);display:flex;align-items:center;justify-content:center}
+td .thumb img{width:100%;height:100%;object-fit:cover}
+td .thumb svg{width:100%}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.stk{display:flex;align-items:center;gap:6px}
+.stk button{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--verde);background:#fff;cursor:pointer;font-weight:800;color:var(--verde)}
+.formbox{background:#fff;border:1px solid var(--borde);border-radius:12px;padding:20px;margin-bottom:18px}
+.small{font-size:.85rem;color:var(--gris)}
+.empty{padding:26px;text-align:center;color:var(--gris)}
+.entry{background:#fff;border:1px solid var(--borde);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.entry .h{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.preview{max-width:140px;border-radius:10px;margin-top:8px}
+@media print{header.top,.toast{display:none}}
+</style>
+</head>
+<body>
+
+<!-- ============ SVG símbolo del logo ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 64 64">
+    <rect x="8" y="26" width="48" height="30" rx="5" fill="#e98a3c"/>
+    <rect x="5" y="18" width="54" height="12" rx="4" fill="#1f5a3a"/>
+    <rect x="29" y="18" width="6" height="38" fill="#fbf6ea"/>
+    <path d="M32 18c-9-12-20-4-12 0 3 1.500 8 1 12 0z" fill="#2f7d4f"/>
+    <path d="M32 18c9-12 20-4 12 0-3 1.500-8 1-12 0z" fill="#2f7d4f"/>
+    <path d="M32 10c0-6 8-8 12-6-1 6-6 9-12 6z" fill="#7bc48f"/>
+  </symbol>
+</svg>
+
+<div id="public">
+<header class="top">
+  <div class="wrap nav">
+    <a class="logo" href="#inicio"><svg><use href="#logo"/></svg> EcoBox RD</a>
+    <button class="burger" id="burger" aria-label="Menú">☰</button>
+    <nav class="menu" id="menu">
+      <a href="#inicio">Inicio</a>
+      <a href="#tienda">Tienda</a>
+      <a href="#personalizar">Personalizar</a>
+      <a href="#quienes">Quiénes somos</a>
+      <a href="#negocio">Información</a>
+      <a href="#contacto">Contacto</a>
+      <button class="btn peq nar cartbtn" data-act="openCart">🛍️ Mi pedido <span class="badge" id="cartCount">0</span></button>
+    </nav>
+  </div>
+</header>
+
+<!-- 1. INICIO -->
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <span class="tag">🎁 Tienda virtual · Santo Domingo, RD</span>
+      <h1>¡Regala bonito, regala con intención!</h1>
+      <p class="eslogan">“Pequeños detalles, grandes sonrisas”</p>
+      <p>En EcoBox RD creemos que los pequeños detalles pueden crear grandes recuerdos. Por eso, preparamos cajitas de regalos con productos cuidadosamente seleccionados y mensajes personalizados para hacer especial cualquier ocasión. Elige tu favorita y sorprende a esa persona que tanto quieres.</p>
+      <div class="btns">
+        <a class="btn" href="#tienda">Ver nuestros productos</a>
+        <a class="btn nar" href="#personalizar">Personalizar mi cajita</a>
+        <a class="btn sec" href="#quienes">Conocer nuestro negocio</a>
+      </div>
+    </div>
+    <div class="heroart" id="heroArt"></div>
+  </div>
+</section>
+
+<!-- 3. TIENDA -->
+<section id="tienda">
+  <div class="wrap">
+    <span class="tag">Tienda virtual</span>
+    <h2>Encuentra tu EcoBox ideal</h2>
+    <p class="sub">Explora nuestras opciones y elige el detalle perfecto. Los precios y las cantidades que aparecen son los establecidos para este proyecto escolar.</p>
+    <div class="grid" id="catalogo"></div>
+  </div>
+</section>
+
+<!-- 4. PERSONALIZACIÓN -->
+<section id="personalizar" style="background:var(--naranja2)">
+  <div class="wrap two">
+    <div>
+      <span class="tag" style="background:#fff">Personalización</span>
+      <h2>Crea una cajita a tu estilo</h2>
+      <p class="sub">“Cuéntanos para quién es tu regalo y qué te gustaría incluir. En EcoBox RD te ayudamos a convertir tu idea en un detalle especial”.</p>
+      <p class="small" style="color:#6b4a1f">La personalización está sujeta a la disponibilidad de los productos y a la confirmación del precio final.</p>
+    </div>
+    <form class="box" id="formPers" novalidate>
+      <label for="pTipo">Tipo de cajita</label>
+      <select id="pTipo"></select>
+      <div class="f2">
+        <div><label for="pColores">Colores preferidos</label><input id="pColores" placeholder="Ej: verde y crema"></div>
+        <div><label for="pOcasion">Ocasión del regalo</label><input id="pOcasion" placeholder="Ej: cumpleaños"></div>
+      </div>
+      <label for="pMensaje">Mensaje para la tarjeta</label>
+      <textarea id="pMensaje" placeholder="Escribe el mensaje que quieres en la tarjeta"></textarea>
+      <div class="f2">
+        <div><label for="pPresu">Presupuesto aproximado (RD$)</label><input id="pPresu" type="number" min="0" placeholder="600"></div>
+        <div><label for="pExtras">Productos adicionales</label><input id="pExtras" placeholder="Ej: peluche, globos"></div>
+      </div>
+      <div class="f2">
+        <div><label for="pNombre">Tu nombre *</label><input id="pNombre"></div>
+        <div><label for="pContacto">Correo o teléfono *</label><input id="pContacto"></div>
+      </div>
+      <button class="btn nar" style="margin-top:16px" type="submit">Solicitar mi cajita</button>
+      <div class="msg" id="pMsg"></div>
+    </form>
+  </div>
+</section>
+
+<!-- Ventajas -->
+<section class="ventajas" id="ventajas">
+  <div class="wrap">
+    <span class="tag">¿Por qué EcoBox RD?</span>
+    <h2>Ventajas de comprar con nosotros</h2>
+    <p class="sub">Todo lo que necesitas para regalar en un solo lugar.</p>
+    <div class="vgrid">
+      <div class="v"><div class="ic">🎀</div><h3>Todo en una caja</h3><p>Combinamos varios productos en una sola presentación. No tienes que buscar cada artículo por separado.</p></div>
+      <div class="v"><div class="ic">✍️</div><h3>Personalizable</h3><p>Colores, mensajes y detalles según la ocasión y tu presupuesto.</p></div>
+      <div class="v"><div class="ic">🌿</div><h3>Cuidamos el planeta</h3><p>Usamos empaques reutilizables o reciclables cuando es posible.</p></div>
+      <div class="v"><div class="ic">💚</div><h3>Accesible y original</h3><p>Regalos bonitos y diferentes a precios al alcance de todos.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. QUIÉNES SOMOS -->
+<section id="quienes">
+  <div class="wrap">
+    <span class="tag">Quiénes somos</span>
+    <h2>Nuestra historia</h2>
+    <div class="two" style="margin-top:14px">
+      <div>
+        <p style="margin-bottom:12px">EcoBox RD nace de una idea sencilla: hacer que regalar sea más fácil, creativo y especial. Muchas veces queremos sorprender a alguien, pero no sabemos qué comprar o cómo combinar diferentes detalles. Por eso creamos una tienda virtual donde cada persona puede encontrar una cajita que se adapte a su ocasión y presupuesto.</p>
+        <p>Nuestro objetivo es convertir regalos sencillos en experiencias memorables, cuidando la presentación y ofreciendo opciones personalizadas.</p>
+        <div class="box" style="margin-top:18px">
+          <h3>¿Qué nos hace diferentes?</h3>
+          <p>Ofrecemos cajitas que combinan varios productos en una sola presentación, con la posibilidad de personalizar colores, mensajes y detalles según la ocasión. Además, buscamos utilizar empaques reutilizables o reciclables cuando sea posible.</p>
+        </div>
+      </div>
+      <div style="display:grid;gap:16px">
+        <div class="box"><h3>🎯 Misión</h3><p>Crear regalos originales y accesibles que permitan expresar cariño, gratitud y alegría mediante detalles personalizados.</p></div>
+        <div class="box"><h3>🔭 Visión</h3><p>Convertirnos en una tienda virtual reconocida en República Dominicana por nuestra creatividad, calidad y atención al cliente.</p></div>
+        <div class="box"><h3>⭐ Valores</h3>
+          <div class="chips"><span class="chip">Creatividad</span><span class="chip">Responsabilidad</span><span class="chip">Amabilidad</span><span class="chip">Calidad</span><span class="chip">Cuidado del medioambiente</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. INFORMACIÓN DEL NEGOCIO -->
+<section id="negocio" style="background:var(--blanco)">
+  <div class="wrap">
+    <span class="tag">Información del negocio</span>
+    <h2>Datos de EcoBox RD</h2>
+    <div class="two" style="margin-top:14px">
+      <div class="box"><dl class="info" id="infoIzq"></dl></div>
+      <div class="box"><dl class="info" id="infoDer"></dl></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. CONTACTO -->
+<section id="contacto">
+  <div class="wrap two">
+    <div>
+      <span class="tag">Contacto</span>
+      <h2>¡Hablemos de tu próxima sorpresa!</h2>
+      <p class="sub">¿Tienes una idea para un regalo o necesitas ayuda para elegir tu cajita? Escríbenos y te ayudaremos a encontrar la opción ideal.</p>
+      <div class="box">
+        <h3>Datos de contacto</h3>
+        <ul id="contactoLista" style="list-style:none;padding:0;display:grid;gap:8px"></ul>
+        <p class="small" style="margin-top:12px">Estos datos son ficticios o propuestos para la demostración.</p>
+      </div>
+    </div>
+    <form class="box" id="formContacto" novalidate>
+      <h3>Formulario de contacto</h3>
+      <label for="cNombre">Nombre del cliente *</label><input id="cNombre">
+      <label for="cContacto">Correo electrónico o teléfono *</label><input id="cContacto">
+      <div class="f2">
+        <div><label for="cTipo">Tipo de cajita que le interesa</label><select id="cTipo"></select></div>
+        <div><label for="cOcasion">Ocasión del regalo</label><input id="cOcasion"></div>
+      </div>
+      <label for="cMensaje">Mensaje o solicitud *</label><textarea id="cMensaje"></textarea>
+      <button class="btn" style="margin-top:16px" type="submit">Enviar consulta</button>
+      <div class="msg" id="cMsg"></div>
+    </form>
+  </div>
+</section>
+
+<!-- 9. INTEGRANTES -->
+<section id="integrantes" style="background:var(--claro)">
+  <div class="wrap">
+    <span class="tag" style="background:#fff">Integrantes del proyecto</span>
+    <h2>Quiénes hicimos esta página</h2>
+    <p class="sub">Cálculo, Probabilidad y Tecnología · Proyecto “Negocio virtual”</p>
+    <div class="team" id="equipo"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div style="font-weight:800;font-size:1.1rem">EcoBox RD 🎁</div>
+    <div>“Pequeños detalles, grandes sonrisas”</div>
+    <div class="small" style="color:#bfd9c6;margin-top:6px">Proyecto escolar · Santo Domingo, República Dominicana</div>
+    <button data-act="openLogin">🔒 Acceso administrador</button>
+  </div>
+</footer>
+</div><!-- /public -->
+
+<!-- ============ MODO ADMINISTRADOR ============ -->
+<div id="admin">
+  <div class="adtop"><div class="wrap">
+    <h2>⚙️ EcoBox RD · Modo administrador</h2>
+    <div class="acts">
+      <button class="btn peq nar" data-act="exitAdmin">← Ver tienda</button>
+    </div>
+  </div></div>
+  <div class="wrap" style="padding-bottom:50px">
+    <div class="tabs" id="adTabs">
+      <button data-act="tab" data-t="prod" class="on">📦 Productos e inventario</button>
+      <button data-act="tab" data-t="ped">🧾 Pedidos</button>
+      <button data-act="tab" data-t="msg">💬 Solicitudes y mensajes</button>
+      <button data-act="tab" data-t="neg">🏪 Negocio e integrantes</button>
+      <button data-act="tab" data-t="aj">🔧 Ajustes</button>
+    </div>
+    <div id="adBody"></div>
+  </div>
+</div>
+
+<!-- Carrito -->
+<div class="overlay drawer" id="cartOv">
+  <div class="panel">
+    <button class="close" data-act="closeOv" aria-label="Cerrar">×</button>
+    <h3>🛍️ Mi lista de pedido</h3>
+    <div id="cartBody"></div>
+  </div>
+</div>
+
+<!-- Login -->
+<div class="overlay" id="loginOv">
+  <div class="panel" style="width:min(380px,100%)">
+    <button class="close" data-act="closeOv" aria-label="Cerrar">×</button>
+    <h3>🔒 Acceso administrador</h3>
+    <form id="formLogin">
+      <label for="lUser">Usuario</label><input id="lUser" autocomplete="username">
+      <label for="lPass">Contraseña</label><input id="lPass" type="password" autocomplete="current-password">
+      <button class="btn" style="margin-top:16px;width:100%" type="submit">Entrar</button>
+      <p class="small" style="margin-top:10px">Demostración escolar → usuario: <b>admin</b> · contraseña: <b>admin123</b></p>
+      <div class="msg" id="lMsg" style="background:#f9d6d1;color:var(--rojo)"></div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   EcoBox RD - Lógica de la tienda y del modo administrador
+   Los datos se guardan en el navegador (localStorage).
+   ========================================================= */
+const KEY = 'ecobox_rd_v1';
+const $  = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = n => 'RD$' + Number(n || 0).toLocaleString('es-DO');
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+
+/* ---------- Ilustraciones SVG de las cajitas ---------- */
+function art(kind) {
+  const P = {
+    dulce:    ['#c9a26b', '#a67c45', '#e98a3c'],
+    selfcare: ['#f4ecd8', '#d9cdb0', '#2f7d4f'],
+    sorpresa: ['#f6c48f', '#e98a3c', '#1f5a3a'],
+    generic:  ['#cfe5d3', '#9fc8aa', '#e98a3c']
+  }[kind] || ['#cfe5d3', '#9fc8aa', '#e98a3c'];
+  let extra = '';
+  if (kind === 'dulce') extra = '<circle cx="62" cy="44" r="8" fill="#e98a3c"/><circle cx="80" cy="38" r="7" fill="#7b4a2a"/><circle cx="118" cy="40" r="8" fill="#f2c14e"/><circle cx="138" cy="46" r="7" fill="#e0607e"/>';
+  if (kind === 'selfcare') extra = '<ellipse cx="70" cy="46" rx="14" ry="9" fill="#bfe0c8"/><circle cx="130" cy="44" r="9" fill="#e98a3c"/><path d="M100 50c-4-14 8-18 12-8" stroke="#2f7d4f" stroke-width="4" fill="none"/>';
+  if (kind === 'sorpresa') extra = '<path d="M66 46l4-10 4 10-10-6h12z" fill="#fff"/><circle cx="128" cy="40" r="6" fill="#fff"/><rect x="138" y="36" width="12" height="12" rx="2" fill="#fbf6ea" transform="rotate(14 144 42)"/><circle cx="52" cy="36" r="3" fill="#2f7d4f"/><circle cx="154" cy="30" r="3" fill="#fff"/>';
+  return `<svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cajita de regalo">
+    <rect width="200" height="160" fill="#eaf5ec"/>
+    ${extra}
+    <rect x="34" y="70" width="132" height="76" rx="8" fill="${P[0]}"/>
+    <rect x="34" y="70" width="132" height="14" fill="${P[1]}" opacity=".5"/>
+    <rect x="28" y="56" width="144" height="26" rx="6" fill="${P[1]}"/>
+    <rect x="94" y="56" width="12" height="90" fill="${P[2]}"/>
+    <path d="M100 56c-22-26-44-6-28 2 8 3 20 2 28-2z" fill="${P[2]}"/>
+    <path d="M100 56c22-26 44-6 28 2-8 3-20 2-28-2z" fill="${P[2]}"/>
+    <circle cx="100" cy="56" r="7" fill="${P[2]}"/>
+    <g transform="translate(150 118)"><path d="M0 0c10-14 26-10 24-2-2 10-16 14-24 2z" fill="#2f7d4f"/><path d="M0 0c6-6 12-9 20-8" stroke="#eaf5ec" stroke-width="2" fill="none"/></g>
+  </svg>`;
+}
+
+/* ---------- Datos iniciales ---------- */
+function defaults() {
+  return {
+    pass: 'admin123',
+    products: [
+      { id: 'p1', name: 'EcoBox Dulce', price: 350, stock: 12, art: 'dulce', img: '',
+        desc: 'Una cajita para los amantes de los dulces. Incluye una selección de chocolates, caramelos, snacks y una tarjeta con un mensaje personalizado.',
+        ideal: 'Cumpleaños, amistades, agradecimientos y pequeños detalles sorpresa.' },
+      { id: 'p2', name: 'EcoBox Self-Care', price: 550, stock: 8, art: 'selfcare', img: '',
+        desc: 'Una cajita pensada para regalar un momento de cuidado personal. Incluye una mascarilla facial, un scrunchie, pequeños accesorios y una tarjeta motivadora.',
+        ideal: 'Cumpleaños, regalos entre amigas, celebraciones y días especiales.' },
+      { id: 'p3', name: 'EcoBox Sorpresa', price: 650, stock: 6, art: 'sorpresa', img: '',
+        desc: 'Una caja personalizada que combina snacks, accesorios pequeños, decoración y una tarjeta con el mensaje que el cliente elija.',
+        ideal: 'Aniversarios, cumpleaños, regalos sorpresa y ocasiones especiales.' }
+    ],
+    orders: [], requests: [], messages: [],
+    info: {
+      nombre: 'EcoBox RD', actividad: 'Venta de regalos y cajitas personalizadas por internet.',
+      modalidad: 'Tienda virtual', ubicacion: 'Santo Domingo, República Dominicana',
+      horario: 'Lunes a sábado, de 9:00 a. m. a 6:00 p. m.',
+      pagos: 'Transferencia bancaria\nPago en efectivo al recoger el pedido\nOtros métodos que el negocio habilite',
+      entrega: 'Pedidos coordinados previamente con el cliente. El costo y el tiempo de entrega dependerán de la ubicación.',
+      politica: 'Los pedidos personalizados deben confirmarse antes de su preparación. Los precios y la disponibilidad se comunicarán al cliente antes de confirmar la compra.',
+      correo: 'ecoboxrd@email.com', instagram: '@ecoboxrd'
+    },
+    team: [
+      { name: 'Mía Méndez', role: 'Idea del negocio, investigación y redacción de la historia de EcoBox RD.' },
+      { name: 'Ernesto Mancebo', role: 'Diseño visual, selección de colores y organización de la página.' },
+      { name: 'Lorenizz Mercedes', role: 'Creación del catálogo, descripción de productos y establecimiento de precios.' },
+      { name: 'Abel Santos', role: 'Programación de las funciones, modo administrador y pruebas del sistema.' }
+    ]
+  };
+}
+let S = load();
+function load() {
+  try { const r = localStorage.getItem(KEY); if (r) { const d = JSON.parse(r); return Object.assign(defaults(), d); } } catch (e) {}
+  return defaults();
+}
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); }
+  catch (e) { toast('No se pudo guardar: almacenamiento lleno. Usa imágenes más pequeñas.'); }
+}
+let cart = {};           // { idProducto: cantidad }
+let adminTab = 'prod';
+let editingId = null;
+
+/* ---------- Utilidades de interfaz ---------- */
+function toast(t) {
+  const el = $('#toast'); el.textContent = t; el.classList.add('show');
+  clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 2800);
+}
+function estadoProd(p) {
+  if (p.stock <= 0) return ['Agotado', 'agot'];
+  if (p.stock <= 3) return ['¡Quedan pocas!', 'poco'];
+  return ['Disponible', 'ok'];
+}
+function imgHTML(p) { return p.img ? `<img src="${p.img}" alt="${esc(p.name)}">` : art(p.art || 'generic'); }
+function fechaHoy() { return new Date().toLocaleString('es-DO', { dateStyle: 'short', timeStyle: 'short' }); }
+
+/* ---------- Render público ---------- */
+function renderPublic() {
+  $('#heroArt').innerHTML = art('sorpresa');
+
+  // Catálogo
+  const cat = $('#catalogo');
+  cat.innerHTML = S.products.length ? S.products.map(p => {
+    const [txt, cls] = estadoProd(p);
+    return `<article class="card">
+      <div class="ph">${imgHTML(p)}</div>
+      <div class="body">
+        <div class="row"><h3>${esc(p.name)}</h3><span class="estado ${cls}">${txt}</span></div>
+        <p>${esc(p.desc)}</p>
+        ${p.ideal ? `<div class="ideal"><b>Ideal para:</b> ${esc(p.ideal)}</div>` : ''}
+        <div class="row"><span class="precio">${money(p.price)}</span><span class="small">Disponibles: <b>${p.stock}</b></span></div>
+        <button class="btn nar" data-act="add" data-id="${p.id}" ${p.stock <= 0 ? 'disabled' : ''}>${p.stock <= 0 ? 'Agotado' : 'Añadir al pedido'}</button>
+      </div></article>`;
+  }).join('') : '<p class="empty">Pronto tendremos nuevos productos.</p>';
+
+  // Selects de tipo de cajita
+  const opts = S.products.map(p => `<option>${esc(p.name)}</option>`).join('') + '<option>Otra / no estoy seguro</option>';
+  const keepP = $('#pTipo').value, keepC = $('#cTipo').value;
+  $('#pTipo').innerHTML = opts; $('#cTipo').innerHTML = opts;
+  if (keepP) $('#pTipo').value = keepP; if (keepC) $('#cTipo').value = keepC;
+
+  // Información del negocio
+  const i = S.info;
+  $('#infoIzq').innerHTML = `
+    <dt>Nombre comercial</dt><dd>${esc(i.nombre)}</dd>
+    <dt>Actividad económica</dt><dd>${esc(i.actividad)}</dd>
+    <dt>Modalidad</dt><dd>${esc(i.modalidad)}</dd>
+    <dt>Ubicación</dt><dd>${esc(i.ubicacion)}</dd>
+    <dt>Horario de atención</dt><dd>${esc(i.horario)}</dd>`;
+  $('#infoDer').innerHTML = `
+    <dt>Métodos de pago</dt><dd><ul style="padding-left:20px">${i.pagos.split('\n').filter(x => x.trim()).map(x => `<li>${esc(x)}</li>`).join('')}</ul></dd>
+    <dt>Entrega</dt><dd>${esc(i.entrega)}</dd>
+    <dt>Política de pedidos</dt><dd>${esc(i.politica)}</dd>`;
+  $('#contactoLista').innerHTML = `
+    <li>✉️ <b>Correo:</b> ${esc(i.correo)}</li>
+    <li>📸 <b>Instagram:</b> ${esc(i.instagram)}</li>
+    <li>📍 <b>Ubicación:</b> ${esc(i.ubicacion)}</li>
+    <li>🕘 <b>Horario:</b> ${esc(i.horario)}</li>`;
+
+  // Equipo
+  $('#equipo').innerHTML = S.team.map((m, k) => `
+    <div class="member"><div class="avatar">${esc((m.name || '?').trim().charAt(0).toUpperCase())}</div>
+      <h3>${esc(m.name)}</h3><small>Integrante ${k + 1}</small><p>${esc(m.role)}</p></div>`).join('');
+
+  updateCartBadge();
+}
+
+/* ---------- Carrito / Pedidos ---------- */
+function cartCount() { return Object.values(cart).reduce((a, b) => a + b, 0); }
+function updateCartBadge() { $('#cartCount').textContent = cartCount(); }
+function cartItems() {
+  return Object.entries(cart).map(([id, q]) => {
+    const p = S.products.find(x => x.id === id); return p ? { p, q } : null;
+  }).filter(Boolean);
+}
+function renderCart() {
+  const items = cartItems();
+  const body = $('#cartBody');
+  if (!items.length) { body.innerHTML = '<p class="empty">Tu lista está vacía. ¡Añade alguna cajita! 🎁</p>'; return; }
+  const total = items.reduce((a, { p, q }) => a + p.price * q, 0);
+  body.innerHTML = items.map(({ p, q }) => `
+    <div class="item">
+      <div><b>${esc(p.name)}</b><br><small>${money(p.price)} c/u</small></div>
+      <div class="qty"><button data-act="cartMinus" data-id="${p.id}">−</button><b>${q}</b><button data-act="cartPlus" data-id="${p.id}">+</button></div>
+      <div style="min-width:70px;text-align:right"><b>${money(p.price * q)}</b></div>
+    </div>`).join('') + `
+    <div class="total"><span>Total</span><span>${money(total)}</span></div>
+    <form id="formPedido" novalidate>
+      <label for="oNombre">Tu nombre *</label><input id="oNombre">
+      <label for="oContacto">Correo o teléfono *</label><input id="oContacto">
+      <label for="oNotas">Notas (mensaje de tarjeta, dirección de entrega…)</label><textarea id="oNotas"></textarea>
+      <div class="acts" style="margin-top:14px">
+        <button class="btn" type="submit" data-mode="pedido">Enviar pedido</button>
+        <button class="btn sec" type="submit" data-mode="cotizacion">Solicitar cotización</button>
+      </div>
+      <p class="small" style="margin-top:8px">El pedido queda como <b>pendiente</b> hasta que EcoBox RD lo confirme contigo. Te comunicaremos el costo de entrega.</p>
+      <div class="msg" id="oMsg" style="background:#f9d6d1;color:var(--rojo)"></div>
+    </form>`;
+}
+let submitMode = 'pedido';
+function submitOrder(mode) {
+  const nombre = $('#oNombre').value.trim(), contacto = $('#oContacto').value.trim();
+  const m = $('#oMsg');
+  if (!nombre || !contacto) { m.textContent = 'Por favor escribe tu nombre y un correo o teléfono.'; m.classList.add('show'); return; }
+  const items = cartItems();
+  // validar existencias
+  for (const { p, q } of items) {
+    if (q > p.stock) { m.textContent = `Solo quedan ${p.stock} unidades de "${p.name}". Ajusta tu lista.`; m.classList.add('show'); return; }
+  }
+  const lines = items.map(({ p, q }) => ({ id: p.id, name: p.name, price: p.price, qty: q }));
+  const total = lines.reduce((a, l) => a + l.price * l.qty, 0);
+  const notas = $('#oNotas').value.trim();
+  if (mode === 'cotizacion') {
+    S.requests.unshift({ id: uid(), kind: 'Cotización', date: fechaHoy(), nombre, contacto,
+      detalle: lines.map(l => `${l.qty} × ${l.name}`).join(', ') + ` (total estimado ${money(total)})` + (notas ? ` · Notas: ${notas}` : '') });
+    save(); cart = {}; closeOv(); renderPublic();
+    toast('¡Cotización solicitada! Te contactaremos pronto. 💚');
+  } else {
+    items.forEach(({ p, q }) => { p.stock -= q; });          // se descuentan las existencias
+    S.orders.unshift({ id: uid(), num: 'EB-' + String(S.orders.length + 1).padStart(4, '0'), date: fechaHoy(),
+      nombre, contacto, notas, lines, total, status: 'pendiente' });
+    save(); cart = {}; closeOv(); renderPublic();
+    toast('¡Pedido registrado como pendiente! Te contactaremos para confirmarlo. 🎁');
+  }
+}
+
+/* ---------- Overlays ---------- */
+function openOv(id) { $('#' + id).classList.add('show'); }
+function closeOv() { $$('.overlay').forEach(o => o.classList.remove('show')); }
+
+/* ---------- Formularios públicos ---------- */
+$('#formPers').addEventListener('submit', e => {
+  e.preventDefault();
+  const m = $('#pMsg'), nombre = $('#pNombre').value.trim(), contacto = $('#pContacto').value.trim();
+  if (!nombre || !contacto) { m.textContent = 'Escribe tu nombre y un correo o teléfono para poder contactarte.'; m.classList.add('show'); return; }
+  S.requests.unshift({ id: uid(), kind: 'Personalización', date: fechaHoy(), nombre, contacto,
+    detalle: `Tipo: ${$('#pTipo').value} · Colores: ${$('#pColores').value || '—'} · Ocasión: ${$('#pOcasion').value || '—'} · Presupuesto: ${$('#pPresu').value ? money($('#pPresu').value) : '—'} · Extras: ${$('#pExtras').value || '—'} · Mensaje de tarjeta: ${$('#pMensaje').value || '—'}` });
+  save(); e.target.reset();
+  m.textContent = '¡Solicitud enviada! Te confirmaremos el precio final y la disponibilidad antes de preparar tu cajita.'; m.classList.add('show');
+});
+$('#formContacto').addEventListener('submit', e => {
+  e.preventDefault();
+  const m = $('#cMsg'), n = $('#cNombre').value.trim(), c = $('#cContacto').value.trim(), t = $('#cMensaje').value.trim();
+  if (!n || !c || !t) { m.textContent = 'Completa tu nombre, tu contacto y tu mensaje.'; m.classList.add('show'); m.style.background = '#f9d6d1'; m.style.color = 'var(--rojo)'; return; }
+  S.messages.unshift({ id: uid(), date: fechaHoy(), nombre: n, contacto: c, tipo: $('#cTipo').value, ocasion: $('#cOcasion').value, mensaje: t });
+  save(); e.target.reset();
+  m.style.background = ''; m.style.color = '';
+  m.textContent = '¡Gracias, ' + n + '! Recibimos tu consulta y te responderemos pronto. (Esto es una consulta, no una compra.)'; m.classList.add('show');
+});
+$('#formLogin').addEventListener('submit', e => {
+  e.preventDefault();
+  if ($('#lUser').value.trim() === 'admin' && $('#lPass').value === S.pass) {
+    try { sessionStorage.setItem('eb_admin', '1'); } catch (x) {}
+    closeOv(); enterAdmin(); $('#lPass').value = ''; $('#lMsg').classList.remove('show');
+  } else { $('#lMsg').textContent = 'Usuario o contraseña incorrectos.'; $('#lMsg').classList.add('show'); }
+});
+
+/* ---------- Modo administrador ---------- */
+function enterAdmin() { document.body.classList.add('isadmin'); window.scrollTo(0, 0); renderAdmin(); }
+function exitAdmin() {
+  document.body.classList.remove('isadmin');
+  try { sessionStorage.removeItem('eb_admin'); } catch (x) {}
+  renderPublic();
+}
+function renderAdmin() {
+  $$('#adTabs button').forEach(b => b.classList.toggle('on', b.dataset.t === adminTab));
+  const body = $('#adBody');
+  ({ prod: adProd, ped: adPed, msg: adMsg, neg: adNeg, aj: adAj })[adminTab](body);
+}
+
+/* -- Productos e inventario -- */
+function adProd(body) {
+  const e = S.products.find(p => p.id === editingId);
+  const units = S.products.reduce((a, p) => a + p.stock, 0);
+  const sold = S.products.filter(p => p.stock <= 0).length;
+  const value = S.products.reduce((a, p) => a + p.stock * p.price, 0);
+  body.innerHTML = `
+  <div class="stats">
+    <div class="stat"><b>${S.products.length}</b><span>Productos en catálogo</span></div>
+    <div class="stat"><b>${units}</b><span>Unidades disponibles</span></div>
+    <div class="stat"><b>${sold}</b><span>Productos agotados</span></div>
+    <div class="stat"><b>${money(value)}</b><span>Valor del inventario</span></div>
+  </div>
+  <form class="formbox" id="formProd" novalidate>
+    <h3>${e ? '✏️ Editar producto' : '➕ Agregar producto'}</h3>
+    <div class="f2">
+      <div><label>Nombre *</label><input id="fNombre" value="${esc(e?.name || '')}"></div>
+      <div><label>Precio (RD$) *</label><input id="fPrecio" type="number" min="0" value="${e ? e.price : ''}"></div>
+    </div>
+    <label>Descripción *</label><textarea id="fDesc">${esc(e?.desc || '')}</textarea>
+    <div class="f2">
+      <div><label>Ideal para</label><input id="fIdeal" value="${esc(e?.ideal || '')}"></div>
+      <div><label>Cantidad disponible *</label><input id="fStock" type="number" min="0" value="${e ? e.stock : ''}"></div>
+    </div>
+    <label>Fotografía (opcional)</label>
+    <input id="fImg" type="file" accept="image/*">
+    <div id="fPrev">${e ? `<div class="preview">${imgHTML(e)}</div>` : ''}</div>
+    <p class="small">Si no subes imagen se usará una ilustración de cajita. ${e ? 'Si no eliges un archivo nuevo se conserva la imagen actual.' : ''}</p>
+    <div class="acts" style="margin-top:12px">
+      <button class="btn" type="submit">${e ? 'Guardar cambios' : 'Agregar producto'}</button>
+      ${e ? '<button class="btn sec" type="button" data-act="cancelEdit">Cancelar</button>' : ''}
+      ${e && e.img ? '<button class="btn sec" type="button" data-act="quitarImg">Quitar imagen</button>' : ''}
+    </div>
+    <div class="msg" id="fMsg" style="background:#f9d6d1;color:var(--rojo)"></div>
+  </form>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Imagen</th><th>Producto</th><th>Precio</th><th>Existencias</th><th>Estado</th><th>Acciones</th></tr></thead>
+    <tbody>${S.products.map(p => { const [t, c] = estadoProd(p); return `<tr>
+      <td><div class="thumb">${imgHTML(p)}</div></td>
+      <td><b>${esc(p.name)}</b><br><span class="small">${esc(p.desc.slice(0, 60))}${p.desc.length > 60 ? '…' : ''}</span></td>
+      <td>${money(p.price)}</td>
+      <td><div class="stk"><button data-act="stk" data-id="${p.id}" data-d="-1">−</button><b>${p.stock}</b><button data-act="stk" data-id="${p.id}" data-d="1">+</button></div></td>
+      <td><span class="estado ${c}">${t}</span></td>
+      <td><div class="acts"><button class="btn peq sec" data-act="edit" data-id="${p.id}">Editar</button><button class="btn peq rojo" data-act="del" data-id="${p.id}">Eliminar</button></div></td>
+    </tr>`; }).join('') || '<tr><td colspan="6" class="empty">No hay productos. Agrega el primero arriba.</td></tr>'}</tbody>
+  </table></div>`;
+  let newImg;   // undefined = sin cambio
+  $('#fImg').addEventListener('change', async ev => {
+    const f = ev.target.files[0]; if (!f) return;
+    newImg = await resizeImg(f);
+    $('#fPrev').innerHTML = `<div class="preview"><img src="${newImg}" alt="Vista previa"></div>`;
+  });
+  $('#formProd').addEventListener('submit', ev => {
+    ev.preventDefault();
+    const name = $('#fNombre').value.trim(), desc = $('#fDesc').value.trim();
+    const price = parseFloat($('#fPrecio').value), stock = parseInt($('#fStock').value, 10);
+    const m = $('#fMsg');
+    if (!name || !desc || isNaN(price) || price < 0 || isNaN(stock) || stock < 0) {
+      m.textContent = 'Completa nombre, descripción, precio y cantidad (números válidos).'; m.classList.add('show'); return;
+    }
+    const ideal = $('#fIdeal').value.trim();
+    if (e) { Object.assign(e, { name, desc, price, stock, ideal }); if (newImg) e.img = newImg; toast('Producto actualizado ✔'); }
+    else { S.products.push({ id: uid(), name, desc, price, stock, ideal, art: 'generic', img: newImg || '' }); toast('Producto agregado ✔'); }
+    editingId = null; save(); renderAdmin();
+  });
+}
+function resizeImg(file) {
+  return new Promise(res => {
+    const r = new FileReader();
+    r.onload = () => {
+      const im = new Image();
+      im.onload = () => {
+        const max = 640, k = Math.min(1, max / Math.max(im.width, im.height));
+        const c = document.createElement('canvas'); c.width = im.width * k; c.height = im.height * k;
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+        res(c.toDataURL('image/jpeg', .8));
+      };
+      im.src = r.result;
+    };
+    r.readAsDataURL(file);
+  });
+}
+
+/* -- Pedidos -- */
+const ESTADOS = ['pendiente', 'confirmado', 'en preparación', 'entregado', 'cancelado'];
+function adPed(body) {
+  body.innerHTML = S.orders.length ? S.orders.map(o => `
+    <div class="entry">
+      <div class="h"><b>${esc(o.num)} · ${esc(o.nombre)}</b><span class="small">${esc(o.date)}</span></div>
+      <div class="small">Contacto: ${esc(o.contacto)}</div>
+      <div style="margin:6px 0">${o.lines.map(l => `${l.qty} × ${esc(l.name)} (${money(l.price * l.qty)})`).join('<br>')}</div>
+      ${o.notas ? `<div class="small">Notas: ${esc(o.notas)}</div>` : ''}
+      <div class="row" style="margin-top:8px"><b>Total: ${money(o.total)}</b>
+        <div class="acts"><select data-act="estado" data-id="${o.id}" style="width:auto">${ESTADOS.map(s => `<option ${s === o.status ? 'selected' : ''}>${s}</option>`).join('')}</select>
+        <button class="btn peq rojo" data-act="delOrder" data-id="${o.id}">Borrar</button></div></div>
+    </div>`).join('') : '<div class="empty entry">Todavía no hay pedidos. Cuando un cliente envíe uno desde la tienda aparecerá aquí.</div>';
+}
+function cambiarEstado(id, nuevo, sel) {
+  const o = S.orders.find(x => x.id === id); if (!o) return;
+  const antes = o.status;
+  if (antes !== 'cancelado' && nuevo === 'cancelado') {          // devolver existencias
+    o.lines.forEach(l => { const p = S.products.find(x => x.id === l.id); if (p) p.stock += l.qty; });
+  } else if (antes === 'cancelado' && nuevo !== 'cancelado') {   // volver a descontar
+    const falta = o.lines.find(l => { const p = S.products.find(x => x.id === l.id); return !p || p.stock < l.qty; });
+    if (falta) { toast(`No hay existencias suficientes de "${falta.name}".`); sel.value = antes; return; }
+    o.lines.forEach(l => { S.products.find(x => x.id === l.id).stock -= l.qty; });
+  }
+  o.status = nuevo; save(); toast('Estado actualizado ✔'); renderAdmin();
+}
+
+/* -- Solicitudes y mensajes -- */
+function adMsg(body) {
+  const r = S.requests.map(q => `<div class="entry"><div class="h"><b>${esc(q.kind)} · ${esc(q.nombre)}</b><span class="small">${esc(q.date)}</span></div>
+    <div class="small">Contacto: ${esc(q.contacto)}</div><div>${esc(q.detalle)}</div>
+    <div class="acts" style="margin-top:8px"><button class="btn peq rojo" data-act="delReq" data-id="${q.id}">Borrar</button></div></div>`).join('');
+  const m = S.messages.map(q => `<div class="entry"><div class="h"><b>Consulta · ${esc(q.nombre)}</b><span class="small">${esc(q.date)}</span></div>
+    <div class="small">Contacto: ${esc(q.contacto)} · Interés: ${esc(q.tipo)}${q.ocasion ? ' · Ocasión: ' + esc(q.ocasion) : ''}</div><div>${esc(q.mensaje)}</div>
+    <div class="acts" style="margin-top:8px"><button class="btn peq rojo" data-act="delMsg" data-id="${q.id}">Borrar</button></div></div>`).join('');
+  body.innerHTML = `<h3 style="margin-bottom:10px">Personalizaciones y cotizaciones</h3>${r || '<div class="empty entry">Sin solicitudes.</div>'}
+    <h3 style="margin:22px 0 10px">Mensajes del formulario de contacto</h3>${m || '<div class="empty entry">Sin mensajes.</div>'}`;
+}
+
+/* -- Negocio e integrantes -- */
+function adNeg(body) {
+  const i = S.info;
+  const f = (k, l, area) => `<label>${l}</label>${area ? `<textarea id="n_${k}">${esc(i[k])}</textarea>` : `<input id="n_${k}" value="${esc(i[k])}">`}`;
+  body.innerHTML = `
+  <form class="formbox" id="formNeg">
+    <h3>🏪 Información del negocio</h3>
+    <div class="f2"><div>${f('nombre', 'Nombre comercial')}</div><div>${f('modalidad', 'Modalidad')}</div></div>
+    ${f('actividad', 'Actividad económica')}${f('ubicacion', 'Ubicación')}${f('horario', 'Horario de atención')}
+    ${f('pagos', 'Métodos de pago (uno por línea)', 1)}${f('entrega', 'Entrega', 1)}${f('politica', 'Política de pedidos', 1)}
+    <div class="f2"><div>${f('correo', 'Correo de contacto')}</div><div>${f('instagram', 'Instagram')}</div></div>
+    <button class="btn" style="margin-top:14px" type="submit">Guardar información</button>
+  </form>
+  <form class="formbox" id="formTeam">
+    <h3>👥 Integrantes del proyecto</h3>
+    <p class="small">Escribe el nombre real de cada estudiante y lo que hizo.</p>
+    ${S.team.map((m, k) => `<div class="f2"><div><label>Estudiante ${k + 1} · nombre</label><input id="t_n${k}" value="${esc(m.name)}"></div>
+      <div><label>Qué realizó</label><input id="t_r${k}" value="${esc(m.role)}"></div></div>`).join('')}
+    <button class="btn" style="margin-top:14px" type="submit">Guardar integrantes</button>
+  </form>`;
+  $('#formNeg').addEventListener('submit', ev => {
+    ev.preventDefault(); Object.keys(S.info).forEach(k => { S.info[k] = $('#n_' + k).value.trim(); });
+    save(); toast('Información actualizada ✔'); });
+  $('#formTeam').addEventListener('submit', ev => {
+    ev.preventDefault(); S.team = S.team.map((m, k) => ({ name: $('#t_n' + k).value.trim() || 'Estudiante ' + (k + 1), role: $('#t_r' + k).value.trim() }));
+    save(); toast('Integrantes actualizados ✔'); });
+}
+
+/* -- Ajustes -- */
+function adAj(body) {
+  body.innerHTML = `
+  <form class="formbox" id="formPass"><h3>🔑 Cambiar contraseña</h3>
+    <label>Nueva contraseña (mín. 4 caracteres)</label><input id="newPass" type="password">
+    <button class="btn" style="margin-top:12px" type="submit">Cambiar</button>
+    <p class="small" style="margin-top:8px">Recuerda: en una tienda real la contraseña no debe guardarse en el navegador; se usaría autenticación en un servidor.</p></form>
+  <div class="formbox"><h3>♻️ Restablecer datos</h3>
+    <p class="small">Borra todos los cambios (productos, pedidos, mensajes) y vuelve a los datos iniciales del proyecto.</p>
+    <button class="btn rojo" style="margin-top:10px" data-act="reset">Restablecer todo</button></div>`;
+  $('#formPass').addEventListener('submit', ev => {
+    ev.preventDefault(); const v = $('#newPass').value;
+    if (v.length < 4) { toast('La contraseña es muy corta.'); return; }
+    S.pass = v; save(); ev.target.reset(); toast('Contraseña cambiada ✔'); });
+}
+
+/* ---------- Acciones (delegación de eventos) ---------- */
+const act = {
+  openCart() { renderCart(); openOv('cartOv'); $('#menu').classList.remove('open'); },
+  openLogin() { openOv('loginOv'); setTimeout(() => $('#lUser').focus(), 50); },
+  closeOv,
+  exitAdmin,
+  add(d) {
+    const p = S.products.find(x => x.id === d.id); if (!p) return;
+    if ((cart[p.id] || 0) >= p.stock) { toast('No hay más unidades disponibles de este producto.'); return; }
+    cart[p.id] = (cart[p.id] || 0) + 1; updateCartBadge(); toast(`${p.name} añadida a tu pedido 🎁`);
+  },
+  cartPlus(d) { const p = S.products.find(x => x.id === d.id); if (cart[d.id] < p.stock) cart[d.id]++; else toast('Solo hay ' + p.stock + ' disponibles.'); renderCart(); updateCartBadge(); },
+  cartMinus(d) { cart[d.id]--; if (cart[d.id] <= 0) delete cart[d.id]; renderCart(); updateCartBadge(); },
+  tab(d) { adminTab = d.t; editingId = null; renderAdmin(); },
+  edit(d) { editingId = d.id; renderAdmin(); window.scrollTo({ top: 0, behavior: 'smooth' }); },
+  cancelEdit() { editingId = null; renderAdmin(); },
+  quitarImg() { const p = S.products.find(x => x.id === editingId); if (p) { p.img = ''; save(); renderAdmin(); } },
+  del(d) { const p = S.products.find(x => x.id === d.id); if (p && confirm(`¿Eliminar "${p.name}" del catálogo?`)) { S.products = S.products.filter(x => x.id !== d.id); delete cart[d.id]; save(); renderAdmin(); toast('Producto eliminado'); } },
+  stk(d) { const p = S.products.find(x => x.id === d.id); p.stock = Math.max(0, p.stock + parseInt(d.d, 10)); save(); renderAdmin(); },
+  delOrder(d) { if (confirm('¿Borrar este pedido del registro? (no cambia las existencias)')) { S.orders = S.orders.filter(x => x.id !== d.id); save(); renderAdmin(); } },
+  delReq(d) { S.requests = S.requests.filter(x => x.id !== d.id); save(); renderAdmin(); },
+  delMsg(d) { S.messages = S.messages.filter(x => x.id !== d.id); save(); renderAdmin(); },
+  reset() { if (confirm('Se borrarán TODOS los cambios. ¿Continuar?')) { S = defaults(); save(); cart = {}; editingId = null; renderAdmin(); toast('Datos restablecidos'); } }
+};
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]');
+  if (b && b.tagName !== 'SELECT' && act[b.dataset.act]) { act[b.dataset.act](b.dataset); return; }
+  if (e.target.classList.contains('overlay')) closeOv();
+  const sb = e.target.closest('#formPedido button[type=submit]'); if (sb) submitMode = sb.dataset.mode;
+  if (e.target.closest('#menu a')) $('#menu').classList.remove('open');
+});
+document.addEventListener('change', e => {
+  if (e.target.dataset.act === 'estado') cambiarEstado(e.target.dataset.id, e.target.value, e.target);
+});
+document.addEventListener('submit', e => { if (e.target.id === 'formPedido') { e.preventDefault(); submitOrder(submitMode); } });
+$('#burger').addEventListener('click', () => $('#menu').classList.toggle('open'));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeOv(); });
+
+/* ---------- Inicio ---------- */
+renderPublic();
+try { if (sessionStorage.getItem('eb_admin') === '1') enterAdmin(); } catch (e) {}
+</script>
+</body>
+</html>
